@@ -3,6 +3,7 @@ class apperror extends Error {
         super(message)
         this.statusCode = statusCode;
         this.explanation = message;
+        this.isOperational = true;
     }
 };
 

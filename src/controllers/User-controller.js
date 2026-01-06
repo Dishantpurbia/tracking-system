@@ -2,7 +2,7 @@ const { UserService } = require(`../services`);
 const { StatusCodes } = require(`http-status-codes`);
 const { successresponse, errorresponse } = require(`../utils/common`);
 
-async function createuser(req,res) {
+async function createuser(req,res,next) {
     try {
         const newuser = await UserService.createuser({
             name: req.body.name,
@@ -15,9 +15,7 @@ async function createuser(req,res) {
         return res.status(StatusCodes.CREATED)
         .json(successresponse);        
     } catch (error) {
-        errorresponse.error = error.message;
-        return res.status(StatusCodes.INTERNAL_SERVER_ERROR)
-        .json(errorresponse);
+       return next(error);
     }
 };
 
